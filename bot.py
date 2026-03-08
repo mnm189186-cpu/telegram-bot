@@ -14,7 +14,7 @@ logging.basicConfig(level=logging.INFO)
 
 # ---------------- DATABASE ----------------
 
-db = sqlite3.connect("data.db")
+db = sqlite3.connect("data.db", check_same_thread=False)
 cursor = db.cursor()
 
 cursor.execute("""
@@ -83,7 +83,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     keyboard = [
 
-        [InlineKeyboardButton("⚡ إنشاء QR", callback_data="qr")],
+        [InlineKeyboardButton("⚡️ إنشاء QR", callback_data="qr")],
 
         [
             InlineKeyboardButton("🎨 QR ملون", callback_data="color"),
@@ -154,32 +154,6 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
 8 QR لجهة اتصال
 9 QR لموقع
 10 QR لملف
-
-ميزات متقدمة
-
-11 QR ملون
-12 QR شفاف
-13 QR مع شعار
-14 QR عالي الجودة
-15 QR PNG
-16 QR JPG
-17 QR للفيديو
-18 QR للصوت
-19 QR للصور
-20 QR للموقع
-
-ميزات ذكية
-
-21 حفظ QR
-22 سجل المستخدم
-23 احصائيات
-24 قاعدة بيانات
-25 نظام أوامر
-26 أزرار تفاعلية
-27 سرعة عالية
-28 دعم نصوص طويلة
-29 توليد غير محدود
-30 دعم كامل لتيليجرام
 """
         )
 
